@@ -68,6 +68,7 @@ export class MemStorage implements IStorage {
     const expense: Expense = {
       ...insertExpense,
       id,
+      description: insertExpense.description ?? null,
       createdAt: new Date(),
     };
     this.expenses.set(id, expense);

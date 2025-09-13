@@ -30,6 +30,9 @@ export const budgets = pgTable("budgets", {
 export const insertExpenseSchema = createInsertSchema(expenses).omit({
   id: true,
   createdAt: true,
+}).extend({
+  date: z.coerce.date(),
+  amount: z.coerce.string(),
 });
 
 export const insertCategorySchema = createInsertSchema(categories).omit({
@@ -41,6 +44,8 @@ export const insertBudgetSchema = createInsertSchema(budgets).omit({
   id: true,
   createdAt: true,
   updatedAt: true,
+}).extend({
+  monthlyLimit: z.coerce.string(),
 });
 
 export type InsertExpense = z.infer<typeof insertExpenseSchema>;
