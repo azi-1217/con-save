@@ -66,7 +66,7 @@ export default function BudgetTracker({ onEditBudget }: BudgetTrackerProps) {
               <span className="font-medium">{budget.category}</span>
               <div className="flex items-center gap-2">
                 <span className="text-sm text-muted-foreground">
-                  ${budget.spent.toFixed(2)} / ${budget.limit.toFixed(2)}
+                  ₱{budget.spent.toFixed(2)} / ₱{budget.limit.toFixed(2)}
                 </span>
                 <Button 
                   variant="ghost" 
@@ -93,7 +93,7 @@ export default function BudgetTracker({ onEditBudget }: BudgetTrackerProps) {
                 </span>
                 {budget.isOverBudget && (
                   <span className="text-xs text-destructive font-medium">
-                    Over budget by ${(budget.spent - budget.limit).toFixed(2)}
+                    Over budget by ₱{(budget.spent - budget.limit).toFixed(2)}
                   </span>
                 )}
               </div>

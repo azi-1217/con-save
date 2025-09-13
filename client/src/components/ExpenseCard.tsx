@@ -39,7 +39,7 @@ export default function ExpenseCard({
           <div className="flex-1">
             <div className="flex items-center gap-2 mb-2">
               <span className="font-semibold text-lg" data-testid={`text-amount-${id}`}>
-                ${amount.toFixed(2)}
+                ₱{amount.toFixed(2)}
               </span>
               <Badge variant="secondary" data-testid={`badge-category-${id}`}>
                 {category}

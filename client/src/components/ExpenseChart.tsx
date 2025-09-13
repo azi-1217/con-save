@@ -81,7 +81,7 @@ export default function ExpenseChart({ type, title }: ExpenseChartProps) {
             <Cell key={`cell-${index}`} fill={entry.color} />
           ))}
         </Pie>
-        <Tooltip formatter={(value) => [`$${value}`, "Amount"]} />
+        <Tooltip formatter={(value) => [`₱${value}`, "Amount"]} />
       </PieChart>
     </ResponsiveContainer>
   );
@@ -92,7 +92,7 @@ export default function ExpenseChart({ type, title }: ExpenseChartProps) {
         <CartesianGrid strokeDasharray="3 3" />
         <XAxis dataKey="month" />
         <YAxis />
-        <Tooltip formatter={(value) => [`$${value}`, "Amount"]} />
+        <Tooltip formatter={(value) => [`₱${value}`, "Amount"]} />
         <Bar dataKey="amount" fill="hsl(var(--chart-1))" />
       </BarChart>
     </ResponsiveContainer>
@@ -114,7 +114,7 @@ export default function ExpenseChart({ type, title }: ExpenseChartProps) {
                   style={{ backgroundColor: item.color }}
                 />
                 <span className="text-xs text-muted-foreground">{item.name}</span>
-                <span className="text-xs font-medium ml-auto">${Number(item.value).toFixed(2)}</span>
+                <span className="text-xs font-medium ml-auto">₱{Number(item.value).toFixed(2)}</span>
               </div>
             ))}
           </div>

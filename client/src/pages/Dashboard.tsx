@@ -95,12 +95,12 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatsCard
           title="Total Spent"
-          value={`$${Number(stats?.totalSpent ?? 0).toFixed(2)}`}
+          value={`₱${Number(stats?.totalSpent ?? 0).toFixed(2)}`}
           icon={<DollarSign className="h-4 w-4 text-muted-foreground" />}
         />
         <StatsCard
           title="This Month"
-          value={`$${Number(stats?.thisMonthSpent ?? 0).toFixed(2)}`}
+          value={`₱${Number(stats?.thisMonthSpent ?? 0).toFixed(2)}`}
           icon={<TrendingUp className="h-4 w-4 text-muted-foreground" />}
         />
         <StatsCard

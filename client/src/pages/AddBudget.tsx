@@ -116,7 +116,7 @@ export default function AddBudget() {
                 name="monthlyLimit"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Monthly Limit ($)</FormLabel>
+                    <FormLabel>Monthly Limit (₱)</FormLabel>
                     <FormControl>
                       <Input
                         type="number"
