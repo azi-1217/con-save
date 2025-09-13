@@ -8,6 +8,7 @@ interface AnalyticsStats {
   totalSpent: number;
   thisMonthSpent: number;
   categorySpending: Record<string, number>;
+  categorySpendingThisMonth: Record<string, number>;
   budgetUsage: Array<{
     category: string;
     spent: number;

@@ -6,33 +6,66 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Plus } from "lucide-react";
-
-const categories = [
-  "Food & Dining",
-  "Transportation", 
-  "Shopping",
-  "Entertainment",
-  "Bills & Utilities",
-  "Healthcare",
-  "Travel",
-  "Other"
-];
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
+import type { Category } from "@shared/schema";
 
 export default function Budget() {
   const [showAddForm, setShowAddForm] = useState(false);
   const [newBudget, setNewBudget] = useState({ category: "", amount: "" });
+  const { toast } = useToast();
+
+  // Fetch categories from backend
+  const { data: categories = [] } = useQuery<Category[]>({
+    queryKey: ['/api/categories'],
+  });
+
+  // Create budget mutation
+  const createBudgetMutation = useMutation({
+    mutationFn: async (data: { category: string; monthlyLimit: number }) => {
+      return apiRequest('POST', '/api/budgets', data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/budgets'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/analytics/stats'] });
+      toast({
+        title: "Budget Created",
+        description: "Your budget has been successfully created.",
+      });
+      setNewBudget({ category: "", amount: "" });
+      setShowAddForm(false);
+    },
+    onError: (error) => {
+      toast({
+        title: "Error",
+        description: "Failed to create budget. Please try again.",
+        variant: "destructive",
+      });
+      console.error("Error creating budget:", error);
+    },
+  });
 
   const handleAddBudget = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("New budget added:", newBudget);
-    setNewBudget({ category: "", amount: "" });
-    setShowAddForm(false);
-    // todo: remove mock functionality - integrate with real backend
+    if (!newBudget.category || !newBudget.amount) {
+      toast({
+        title: "Error",
+        description: "Please fill in all fields.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    createBudgetMutation.mutate({
+      category: newBudget.category,
+      monthlyLimit: parseFloat(newBudget.amount),
+    });
   };
 
   const handleEditBudget = (id: string) => {
     console.log(`Edit budget ${id}`);
-    // todo: remove mock functionality - integrate with real backend
+    // TODO: Implement edit functionality
   };
 
   return (
@@ -73,8 +106,8 @@ export default function Budget() {
                     </SelectTrigger>
                     <SelectContent>
                       {categories.map((category) => (
-                        <SelectItem key={category} value={category}>
-                          {category}
+                        <SelectItem key={category.id} value={category.name}>
+                          {category.name}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -97,8 +130,12 @@ export default function Budget() {
               </div>
 
               <div className="flex gap-2">
-                <Button type="submit" data-testid="button-save-budget">
-                  Save Budget
+                <Button 
+                  type="submit" 
+                  disabled={createBudgetMutation.isPending}
+                  data-testid="button-save-budget"
+                >
+                  {createBudgetMutation.isPending ? "Saving..." : "Save Budget"}
                 </Button>
                 <Button 
                   type="button" 

@@ -159,15 +159,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
       );
       const thisMonthSpent = thisMonthExpenses.reduce((sum, expense) => sum + Number(expense.amount), 0);
       
-      // Calculate category spending
+      // Calculate category spending (all time)
       const categorySpending = expenses.reduce((acc, expense) => {
         acc[expense.category] = (acc[expense.category] || 0) + Number(expense.amount);
         return acc;
       }, {} as Record<string, number>);
+
+      // Calculate this month's category spending for budget tracking
+      const categorySpendingThisMonth = thisMonthExpenses.reduce((acc, expense) => {
+        acc[expense.category] = (acc[expense.category] || 0) + Number(expense.amount);
+        return acc;
+      }, {} as Record<string, number>);
       
-      // Calculate budget usage
+      // Calculate budget usage (using this month's spending)
       const budgetUsage = budgets.map(budget => {
-        const spent = categorySpending[budget.category] || 0;
+        const spent = categorySpendingThisMonth[budget.category] || 0;
         const limit = Number(budget.monthlyLimit);
         return {
           category: budget.category,
@@ -181,6 +187,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         totalSpent,
         thisMonthSpent,
         categorySpending,
+        categorySpendingThisMonth,
         budgetUsage,
         expenseCount: expenses.length
       });

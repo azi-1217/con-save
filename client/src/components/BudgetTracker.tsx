@@ -13,6 +13,7 @@ interface AnalyticsStats {
   totalSpent: number;
   thisMonthSpent: number;
   categorySpending: Record<string, number>;
+  categorySpendingThisMonth: Record<string, number>;
   budgetUsage: Array<{
     category: string;
     spent: number;
@@ -37,9 +38,9 @@ export default function BudgetTracker({ onEditBudget }: BudgetTrackerProps) {
     console.log(`Edit budget ${id}`);
   };
 
-  // Combine budget data with spending data from analytics
+  // Combine budget data with monthly spending data from analytics
   const budgetData = budgets.map(budget => {
-    const spent = stats?.categorySpending[budget.category] || 0;
+    const spent = stats?.categorySpendingThisMonth[budget.category] || 0;
     const limit = Number(budget.monthlyLimit);
     const percentage = limit > 0 ? Math.min((spent / limit) * 100, 100) : 0;
     
