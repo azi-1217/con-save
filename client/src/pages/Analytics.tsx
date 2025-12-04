@@ -1,8 +1,52 @@
 import ExpenseChart from "@/components/ExpenseChart";
 import StatsCard from "@/components/StatsCard";
-import { TrendingUp, DollarSign, Calendar, Target } from "lucide-react";
+import { TrendingUp, Calendar, Target, Wallet } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import type { Expense } from "@shared/schema";
+
+interface AnalyticsStats {
+  totalSpent: number;
+  thisMonthSpent: number;
+  categorySpending: Record<string, number>;
+  expenseCount: number;
+}
 
 export default function Analytics() {
+  // Fetch expenses for calculations
+  const { data: expenses = [] } = useQuery<Expense[]>({
+    queryKey: ['/api/expenses'],
+  });
+
+  // Fetch analytics stats
+  const { data: stats } = useQuery<AnalyticsStats>({
+    queryKey: ['/api/analytics/stats'],
+  });
+
+  // Calculate average daily spending (based on current month)
+  const now = new Date();
+  const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  const currentDay = now.getDate();
+  const averageDaily = currentDay > 0 ? (stats?.thisMonthSpent || 0) / currentDay : 0;
+
+  // Find highest spending category
+  const categorySpending = stats?.categorySpending || {};
+  const highestCategory = Object.entries(categorySpending).reduce(
+    (max, [category, amount]) => (amount > max.amount ? { category, amount } : max),
+    { category: "None", amount: 0 }
+  );
+
+  // Calculate monthly average (total spent / number of months with expenses)
+  const monthsWithExpenses = new Set(
+    expenses.map(exp => {
+      const date = new Date(exp.date);
+      return `${date.getFullYear()}-${date.getMonth()}`;
+    })
+  ).size;
+  const monthlyAverage = monthsWithExpenses > 0 ? (stats?.totalSpent || 0) / monthsWithExpenses : 0;
+
+  // Calculate savings rate (placeholder - would need income data for real calculation)
+  const savingsRate = stats?.thisMonthSpent ? Math.max(0, Math.round((1 - (stats.thisMonthSpent / 50000)) * 100)) : 0;
+
   return (
     <div className="p-6 space-y-6">
       {/* Header */}
@@ -15,28 +59,25 @@ export default function Analytics() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatsCard
           title="Average Daily"
-          value="$24.67"
-          change={-3.2}
-          changeLabel="from last month"
+          value={`₱${averageDaily.toFixed(2)}`}
+          changeLabel="this month"
           icon={<Calendar className="h-4 w-4 text-muted-foreground" />}
         />
         <StatsCard
           title="Highest Category"
-          value="Food & Dining"
+          value={highestCategory.category}
           icon={<TrendingUp className="h-4 w-4 text-muted-foreground" />}
         />
         <StatsCard
           title="Monthly Average"
-          value="$892.34"
-          change={12.8}
-          changeLabel="from last quarter"
-          icon={<DollarSign className="h-4 w-4 text-muted-foreground" />}
+          value={`₱${monthlyAverage.toFixed(2)}`}
+          changeLabel="per month"
+          icon={<Wallet className="h-4 w-4 text-muted-foreground" />}
         />
         <StatsCard
           title="Savings Rate"
-          value="28%"
-          change={2.1}
-          changeLabel="from last month"
+          value={`${savingsRate}%`}
+          changeLabel="estimated"
           icon={<Target className="h-4 w-4 text-muted-foreground" />}
         />
       </div>
