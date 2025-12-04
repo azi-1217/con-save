@@ -37,11 +37,11 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <SidebarProvider style={style as React.CSSProperties}>
-          <div className="flex h-screen w-full">
+        <SidebarProvider style={style as React.CSSProperties} defaultOpen={false}>
+          <div className="flex h-screen w-full overflow-hidden">
             <AppSidebar />
-            <div className="flex flex-col flex-1">
-              <header className="flex items-center justify-between p-4 border-b">
+            <div className="flex flex-col flex-1 min-w-0">
+              <header className="sticky top-0 z-50 flex items-center justify-between p-3 md:p-4 border-b bg-background">
                 <SidebarTrigger data-testid="button-sidebar-toggle" />
                 <ThemeToggle />
               </header>

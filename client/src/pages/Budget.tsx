@@ -69,16 +69,17 @@ export default function Budget() {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-4 md:p-6 space-y-4 md:space-y-6">
       {/* Header */}
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div>
-          <h1 className="text-3xl font-bold" data-testid="text-budget-title">Budget Management</h1>
-          <p className="text-muted-foreground">Set and track your spending limits</p>
+          <h1 className="text-2xl md:text-3xl font-bold" data-testid="text-budget-title">Budget Management</h1>
+          <p className="text-sm md:text-base text-muted-foreground">Set and track your spending limits</p>
         </div>
         <Button 
           onClick={() => setShowAddForm(!showAddForm)}
           data-testid="button-add-budget"
+          className="w-full sm:w-auto"
         >
           <Plus className="h-4 w-4 mr-2" />
           Add Budget
@@ -115,11 +116,12 @@ export default function Budget() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="budget-amount">Monthly Budget</Label>
+                  <Label htmlFor="budget-amount">Monthly Budget (₱)</Label>
                   <Input
                     id="budget-amount"
                     type="number"
                     step="0.01"
+                    min="0"
                     placeholder="0.00"
                     value={newBudget.amount}
                     onChange={(e) => setNewBudget(prev => ({ ...prev, amount: e.target.value }))}

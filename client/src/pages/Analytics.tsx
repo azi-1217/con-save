@@ -48,11 +48,11 @@ export default function Analytics() {
   const savingsRate = stats?.thisMonthSpent ? Math.max(0, Math.round((1 - (stats.thisMonthSpent / 50000)) * 100)) : 0;
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-4 md:p-6 space-y-4 md:space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold" data-testid="text-analytics-title">Analytics</h1>
-        <p className="text-muted-foreground">Detailed insights into your spending patterns</p>
+        <h1 className="text-2xl md:text-3xl font-bold" data-testid="text-analytics-title">Analytics</h1>
+        <p className="text-sm md:text-base text-muted-foreground">Detailed insights into your spending patterns</p>
       </div>
 
       {/* Analytics Stats */}

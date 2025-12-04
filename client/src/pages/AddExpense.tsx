@@ -7,10 +7,10 @@ export default function AddExpense() {
   };
 
   return (
-    <div className="p-6 max-w-2xl">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold" data-testid="text-add-expense-title">Add Expense</h1>
-        <p className="text-muted-foreground">Record a new expense to track your spending</p>
+    <div className="p-4 md:p-6 max-w-2xl">
+      <div className="mb-4 md:mb-6">
+        <h1 className="text-2xl md:text-3xl font-bold" data-testid="text-add-expense-title">Add Expense</h1>
+        <p className="text-sm md:text-base text-muted-foreground">Record a new expense to track your spending</p>
       </div>
       
       <ExpenseForm onSubmit={handleExpenseSubmit} />

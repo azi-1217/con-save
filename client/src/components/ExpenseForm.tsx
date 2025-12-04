@@ -86,11 +86,12 @@ export default function ExpenseForm({ onSubmit }: ExpenseFormProps) {
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="amount">Amount</Label>
+            <Label htmlFor="amount">Amount (₱)</Label>
             <Input
               id="amount"
               type="number"
               step="0.01"
+              min="0"
               placeholder="0.00"
               value={formData.amount}
               onChange={(e) => handleChange("amount", e.target.value)}

@@ -79,14 +79,14 @@ export default function Dashboard() {
   const recentExpenses = expenses.slice(0, 5);
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-4 md:p-6 space-y-4 md:space-y-6">
       {/* Header */}
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div>
-          <h1 className="text-3xl font-bold" data-testid="text-dashboard-title">Dashboard</h1>
-          <p className="text-muted-foreground">Track your expenses and manage your budget</p>
+          <h1 className="text-2xl md:text-3xl font-bold" data-testid="text-dashboard-title">Dashboard</h1>
+          <p className="text-sm md:text-base text-muted-foreground">Track your expenses and manage your budget</p>
         </div>
-        <Button asChild data-testid="button-add-expense">
+        <Button asChild data-testid="button-add-expense" className="w-full sm:w-auto">
           <a href="/add">Add Expense</a>
         </Button>
       </div>
