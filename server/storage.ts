@@ -19,6 +19,9 @@ export interface IStorage {
   createBudget(budget: InsertBudget): Promise<Budget>;
   updateBudget(id: string, budget: Partial<InsertBudget>): Promise<Budget | undefined>;
   deleteBudget(id: string): Promise<boolean>;
+
+  // Data management
+  clearAllData(): Promise<void>;
 }
 
 export class MemStorage implements IStorage {
@@ -140,6 +143,14 @@ export class MemStorage implements IStorage {
 
   async deleteBudget(id: string): Promise<boolean> {
     return this.budgets.delete(id);
+  }
+
+  async clearAllData(): Promise<void> {
+    this.expenses.clear();
+    this.budgets.clear();
+    this.categories.clear();
+    // Re-initialize default categories
+    await this.initializeDefaultCategories();
   }
 }
 

@@ -10,6 +10,8 @@ import Dashboard from "@/pages/Dashboard";
 import AddExpense from "@/pages/AddExpense";
 import Analytics from "@/pages/Analytics";
 import Budget from "@/pages/Budget";
+import Categories from "@/pages/Categories";
+import Settings from "@/pages/Settings";
 import NotFound from "@/pages/NotFound";
 
 function Router() {
@@ -19,6 +21,8 @@ function Router() {
       <Route path="/add" component={AddExpense} />
       <Route path="/analytics" component={Analytics} />
       <Route path="/budget" component={Budget} />
+      <Route path="/categories" component={Categories} />
+      <Route path="/settings" component={Settings} />
       <Route component={NotFound} />
     </Switch>
   );
